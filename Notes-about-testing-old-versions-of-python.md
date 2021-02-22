@@ -1,6 +1,10 @@
 ## Building older versions on macOS 11
 
-I was able to build python 3.5.10 and 3.6.12 with the `pyenv install` command here: https://github.com/pyenv/pyenv/issues/1643#issuecomment-684933052 . Just using `--patch` to `pyenv install` was enough, I didn't need to set the environment variables.
+I was able to build python 3.5.10 and 3.6.12 with the `pyenv install` command here: https://github.com/pyenv/pyenv/issues/1643#issuecomment-684933052 . Just using `--patch` to `pyenv install` was enough, I didn't need to set the environment variables:
+
+```sh
+% pyenv install --patch 3.5.10 < <(curl -sSL https://github.com/python/cpython/commit/8ea6353.patch)
+```
 
 I was able to install 3.7.9, 3.8.7, and 3.9.1 with just `pyenv install`, didn't need the `--patch` argument.
 
